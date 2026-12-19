@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunaris · Validation replay</title>
+<style>
+*{box-sizing:border-box}body{background:#09121d;color:#e3edf3;font:15px system-ui;margin:4vw auto;max-width:1250px;padding:0 3vw}
+small{color:#74cfc4;font-weight:600;letter-spacing:2px}h1{font-weight:550;letter-spacing:-1px}p{color:#a2b8c9}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{border:1px solid #324658;background:#101f2c;padding:16px;border-radius:14px;min-width:0}
+h2{font-size:18px;margin:0}canvas{width:100%;display:block}output{display:block;font:bold 14px monospace;min-height:35px}
+pre{font-size:12px;white-space:pre-wrap;line-height:1.7;color:#c0d6e4}nav{display:flex;align-items:center;gap:15px;margin:24px 0}
+button,select{border:none;background:#8de1d0;border-radius:8px;padding:10px;color:#102839;font-weight:bold}
+input{flex:1;min-width:40px;accent-color:#8ee4d6} @media(max-width:780px){main{grid-template-columns:1fr}}
+</style>
+<small>LUNARIS ROBOTICS &nbsp; / &nbsp; PI-2.2</small>
+<h1>One transfer task, two controllers</h1>
+<p>Validation 200175 · MuJoCo simulation · Measured joint poses, schematic geometry. The learned arm freezes at the safety stop.</p>
+<main></main>
+<nav><button id="go">Pause</button><input aria-label="Simulation seconds" type="range" min="0" max="22.32" step=".002" value="0"><span id="time"></span><select aria-label="Speed"><option value=".25">¼×</option><option selected value="1">1×</option><option value="2">2×</option></select></nav>
+<p>R pickup · D dispensing station · W weighing station · O output. The display shows requested position targets in radians for the five hinges and mm for the two slides. The final neural request does not imply a successful grasp or transfer.</p>
+<script>
+const data=__REPLAY__, main=document.querySelector('main'),slider=document.querySelector('input'),go=document.querySelector('#go')
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,start=performance.now()
+function panel(key,title){
+ let div=document.createElement('article');main.appendChild(div)
+ div.innerHTML='<h2>'+title+'</h2><canvas width="1080" height="800"></canvas><output></output><pre></pre>'
+ let ctx=div.querySelector('canvas').getContext('2d');ctx.scale(2,2)
+ const tr=data[key],frames=tr.frames
+ function xy(p){return [112+1.45*p[0]-.54*p[1],260+.33*p[0]-.52*p[1]-.99*p[2]]}
+ function link(a,b,col,w){ctx.strokeStyle=col;ctx.lineCap='round';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.stroke()}
+ function disc(p,r,col,k=1){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(...xy(p),r,r*k,0,0,Math.PI*2);ctx.fill()}
+ return function(t){
+ let i=0;while(i+1<frames.length&&frames[i+1][0]<=t)i++
+ let [sec,j,pads,cup,a,both,names]=frames[i],end=i===frames.length-1
+ ctx.clearRect(0,0,540,400)
+ for(let x=-25;x<=250;x+=25)link([x,25,0],[x,-200,0],'#203748',1)
+ for(let y=-200;y<=25;y+=25)link([-25,y,0],[250,y,0],'#203748',1)
+ for(let [name,p] of Object.entries(data.stations)){
+  let q=[p[0],p[1],30];disc(q,40,'#385567',.42);disc(q,33,'#1b3544',.42)
+  let [x,y]=xy(q);ctx.font='bold 14px system-ui';ctx.fillStyle='#b4cbd5';ctx.fillText(name,x-5,y+34)
+ }
+ disc(j[0],36,'#52697a',.5)
+ for(let n=1;n<j.length;n++){link(j[n-1],j[n],'#385267',23);link(j[n-1],j[n],'#c1d3df',14);disc(j[n-1],11,'#688698');disc(j[n-1],5,'#162435')}
+ for(let p of pads)link(j[5],p,'#91b4ce',7)
+ let top=[cup[0],cup[1],cup[2]+19],bottom=[cup[0],cup[1],cup[2]-19]
+ link(bottom,top,'#e9a042',32);disc(top,17,'#ffd689',.46);disc(top,12,'#925327',.46)
+ for(let p of pads)disc(p,5,both?'#62ffc9':'#82a9ca')
+ let out=div.querySelector('output');out.style.color=end&&!tr.success?'#ff997c':'#8be5cc'
+ out.textContent=sec.toFixed(3)+' s · '+(end?(tr.success?'PASS · output seated':'STOP · '+tr.reason):'Active · '+(both?'bilateral pad contact':names.filter(n=>['R','D','W','O'].includes(n)).join(' ')||'in motion'))
+ div.querySelector('pre').textContent='Requested hinge targets (rad)\n'+a.slice(0,5).map(v=>v.toFixed(4)).join('   ')+'\nSlide targets (mm)   '+a.slice(5).map(v=>(v*1000).toFixed(2)).join('   ')+'\nCup XYZ (mm)         '+cup.map(v=>v.toFixed(1)).join('  ')
+ }}
+let draw=[panel('expert','staged-v1 · deterministic expert'),panel('history','Lunaris-PI-v0.1-S · history MLP')]
+function show(){draw.forEach(f=>f(t));slider.value=t;document.querySelector('#time').textContent=t.toFixed(2)+' s';go.textContent=playing?'Pause':t>=22.32?'Replay':'Play'}
+go.onclick=()=>{if(t>=22.32)t=0;playing=!playing;show()}
+slider.oninput=()=>{playing=false;t=+slider.value;show()}
+function frame(now){if(playing){t=Math.min(22.32,t+(now-start)*.001*Number(document.querySelector('select').value));if(t>=22.32)playing=false;show()}start=now;requestAnimationFrame(frame)}
+show();requestAnimationFrame(frame)
+</script>

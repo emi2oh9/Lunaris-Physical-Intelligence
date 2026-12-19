@@ -1,0 +1,11 @@
+# PI-1.3 · PASS
+
+The disposable shard used seeds 900001 and 900002 in a temporary fixture partition. It interrupted after 17 actions before publication, preserved the partial in temporary storage, restarted from reset and reproduced a successful gzip payload byte for byte. The biased control rejected slew before integration. Audit rejected a truncated payload, duplicate, split substitution and both storage violations. [Shard record](../results/pi13/shard.json).
+
+Production ran with the original PI121 eligibility contract and strict staged-v1. All 930 training, 185 validation and 185 legacy evaluation episodes completed (186/37/37 scenario groups). No restarts, replacements, safety stops or discarded failures. No failure-based selection was needed. These are the unspent groups only. Pilot data is separate. Narrow spatial ranges, fixed task order and common expert commands limit diversity even though all authorized groups are represented. This supports exploratory cloning, without establishing adaptability.
+
+[Audit](../results/pi13/audit.json) · [Manifest](../datasets/PI13-staged-v1-strict-500/manifest.json) · [Journal](../datasets/PI13-staged-v1-strict-500/journal.jsonl)
+
+14,508,000 integrated ticks plus 1,300 resets. Each gzip JSONL follows the PI-1.1 record order, version PI13-state36-position7-1. Requested and constrained values coincide on accepted commands because this guard rejects invalid commands instead of clipping them. Every episode passed decompression, finite state, timestamps, dimensions, contact pair and action checks. The release verifier reconciled files and terminal metadata against hashes, identities and group assignments. Production took 635.30 s wall time, 4510.72 summed recording worker seconds and 6,890,936,895 logical bytes, versus a 12 GiB cap. About 268 GiB remained before feature conversion. The system kept the 20 GiB reserve. Zero additional spend. 29 tests passed at the gate.
+
+To verify existing data use the sibling twin interpreter with -B -m pi13.verify. The production coordinator is pi13.writer. Do not rerun individual episodes into existing folders. Only training and validation payloads entered the features pipeline. Legacy records were checked for data integrity only.

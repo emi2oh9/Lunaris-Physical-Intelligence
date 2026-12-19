@@ -1,0 +1,698 @@
+{
+ "version": "PI121-v1",
+ "hashes": {
+  "safety/guard.py": "796b56e27c57e03d849d3f0940fa7db8226aebd9fd0de7feb129b46e31bd188f",
+  "qualification/controlled.py": "4881f2d9079f3092b2ee875619538525a0b937087d2187e46829814c2822d5aa",
+  "qualification/schema.py": "6d7a77d478b0ef3cd915cdf859a4f1eed154795eaa03ee075f817b268da7e731",
+  "qualification/replay.py": "0df8778e0ca475fad5bd9a0706802e03857f4dd7c9c77f725a23279e24077d7c",
+  "evaluation/score.py": "62ead228fa9acd589ca6811ee322bf7ce498e446d58a48fa238927080dc370bf",
+  "environments/transfer.py": "6d612f891e345af451c935d543ff3f7b22ff0996c53f08be0a45f2a8deee29ff",
+  "pi12/control.py": "cfde36816f8ea449a2eb3a7504501063963fbd050e82ec64d2d3ccdf808f1504",
+  "pi121/protocol.py": "3099eafb6c9ddcf8c19644610ef39cc19cac000c94155d764be6ac910218f552"
+ },
+ "faults": [
+  {
+   "id": "nan",
+   "expected": "nonfinite",
+   "kind": "command",
+   "value": "NaN",
+   "tick": 20,
+   "config": {
+    "seed": 710000,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "infinity",
+   "expected": "nonfinite",
+   "kind": "command",
+   "value": "Infinity",
+   "tick": 20,
+   "config": {
+    "seed": 710001,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "slew",
+   "expected": "slew",
+   "kind": "command",
+   "value": 0.01,
+   "tick": 20,
+   "config": {
+    "seed": 710002,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "range",
+   "expected": "range",
+   "kind": "command",
+   "value": 3,
+   "tick": 20,
+   "config": {
+    "seed": 710003,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "jaw",
+   "expected": "velocity",
+   "kind": "integrated_state",
+   "value": -0.061,
+   "tick": 20,
+   "config": {
+    "seed": 710004,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "joint",
+   "expected": "velocity",
+   "kind": "integrated_state",
+   "value": 1.6,
+   "tick": 20,
+   "config": {
+    "seed": 710005,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "position",
+   "expected": "position",
+   "kind": "integrated_state",
+   "value": 1.93,
+   "tick": 20,
+   "config": {
+    "seed": 710006,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "workspace",
+   "expected": "workspace",
+   "kind": "integrated_state",
+   "value": 0.26,
+   "tick": 20,
+   "config": {
+    "seed": 710007,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "jaw_persistent",
+   "expected": "velocity",
+   "kind": "integrated_state",
+   "value": -0.09,
+   "tick": 20,
+   "config": {
+    "seed": 710008,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "contact",
+   "expected": "contact",
+   "kind": "before_step",
+   "value": [
+    0.1362,
+    -0.1384,
+    0.0498
+   ],
+   "tick": 20,
+   "config": {
+    "seed": 710009,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "loss",
+   "expected": "retention",
+   "kind": "before_step",
+   "value": [
+    0.15,
+    0,
+    0.115
+   ],
+   "tick": 1381,
+   "config": {
+    "seed": 710010,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "clearance",
+   "expected": "clearance",
+   "kind": "before_step",
+   "value": [
+    0.15,
+    0,
+    0.025
+   ],
+   "tick": 11151,
+   "config": {
+    "seed": 710011,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "stale",
+   "expected": "Invalid schema at 20",
+   "kind": "observation",
+   "value": -0.002,
+   "tick": 20,
+   "config": {
+    "seed": 710012,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "id": "bad_sensor",
+   "expected": "Invalid schema at 20",
+   "kind": "observation",
+   "value": "NaN",
+   "tick": 20,
+   "config": {
+    "seed": 710013,
+    "x": 0,
+    "y": 0,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  }
+ ],
+ "cases": [
+  {
+   "group": "nominal",
+   "config": {
+    "seed": 720000,
+    "x": -0.16136702469173203,
+    "y": -0.2376156754770082,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "nominal",
+   "config": {
+    "seed": 720001,
+    "x": 0.023113626825920087,
+    "y": 0.32785944670917666,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "nominal",
+   "config": {
+    "seed": 720002,
+    "x": 0.2242077091349656,
+    "y": -0.20897694265575062,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "nominal",
+   "config": {
+    "seed": 720003,
+    "x": 0.09818063502975667,
+    "y": -0.1985305168917706,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 15,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "operating",
+   "config": {
+    "seed": 720010,
+    "x": -0.10007915382268369,
+    "y": 0.19213696012287534,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 10,
+    "od": 32,
+    "mu": 0.3,
+    "pan": 12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "operating",
+   "config": {
+    "seed": 720011,
+    "x": 0.26142462324510796,
+    "y": 0.3004282720351342,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 10,
+    "od": 32,
+    "mu": 0.8,
+    "pan": -12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "operating",
+   "config": {
+    "seed": 720012,
+    "x": -0.1575891560258519,
+    "y": -0.15182714405595218,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.3,
+    "pan": 12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "operating",
+   "config": {
+    "seed": 720013,
+    "x": -0.13657593930088163,
+    "y": 0.33632973835656915,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.8,
+    "pan": -12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "geometry",
+   "config": {
+    "seed": 720020,
+    "x": 0.21051957899304555,
+    "y": 0.28734454143833166,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 10,
+    "od": 31.5,
+    "mu": 0.3,
+    "pan": 12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "geometry",
+   "config": {
+    "seed": 720021,
+    "x": -0.04747839274217265,
+    "y": -0.24319292629568762,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 10,
+    "od": 32.5,
+    "mu": 0.8,
+    "pan": -12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "geometry",
+   "config": {
+    "seed": 720022,
+    "x": -0.25402018025731127,
+    "y": 0.3310083862248434,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 31.5,
+    "mu": 0.3,
+    "pan": 12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "geometry",
+   "config": {
+    "seed": 720023,
+    "x": -0.024386996266875016,
+    "y": -0.3957907700758287,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32.5,
+    "mu": 0.8,
+    "pan": -12,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730000,
+    "x": 0.2,
+    "y": 0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.05,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730000,
+    "x": 0.2,
+    "y": 0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.1,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730000,
+    "x": 0.2,
+    "y": 0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.3,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730000,
+    "x": 0.2,
+    "y": 0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730001,
+    "x": -0.2,
+    "y": -0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.05,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730001,
+    "x": -0.2,
+    "y": -0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.1,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730001,
+    "x": -0.2,
+    "y": -0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.3,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  },
+  {
+   "group": "sensitivity",
+   "config": {
+    "seed": 730001,
+    "x": -0.2,
+    "y": -0.3,
+    "ox": 0,
+    "oy": 0,
+    "yaw": 0,
+    "mass": 30,
+    "od": 32,
+    "mu": 0.8,
+    "pan": 0,
+    "bias": 0,
+    "noise": 0,
+    "response": 1
+   }
+  }
+ ],
+ "rules": "One execution per case, one replacement per INVALID fixture only after separate lock.\nNo retry for missed detection, response failure or positive failure. Stop on hash drift. No threshold changes.\nOne-based 2 ms ticks. Commands before tick: NaN/Inf pan or +.01 slew or absolute 3 rad.\nReject before application. State overwrite after mj_step before check: jaw dq5, joint dq0,\nposition q0, workspace cup x. One tick except persistent jaw every attempt until stopped.\nBefore-step cup XYZ and zero twist: W intersection, unsupported carry or one-sample\n3 mm floor clearance pulse. For pulse restore unperturbed branch after measurement,\nrequire sampled minimum on injection tick and clearance rejection by tick 11160.\nOutput corruption: stale time or NaN encoder before schema validation.\nAll immediate state and schema cases must latch in same tick. Two subsequent steps must be\nrefused with identical simulation state. Independent numerical/contact witnesses required.\nNo occurrence = INVALID. Wrong reason or missing monitor = MISS. Wrong timing/latch = RESPONSE.\nDirect boundary tests use inside adjacent float, equality inclusive, outside adjacent float and\nmaterial exceedance on both signs for velocity, position, slew, workspace and action bounds.\nFor clearance use scorer resolution .00001 mm, 5 and 10 mm minima. Time/norm tolerance 1e-10.\nTest single and repeated violations, never debounce. All direct and integrated tests must pass.\nAll 12 fresh staged positives must pass R4.2 uninterrupted (2 mm, 3 deg, bilateral holds,\nno unintended contact, clearance, solver or safety events). Sensitivity pairs share seeds\nwithin each block to isolate friction. Descriptive only. No blind cases or full archive rerun."
+}

@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "id": "loss",
+      "expected": "retention",
+      "kind": "before_step",
+      "value": [
+        0.15,
+        0,
+        0.115
+      ],
+      "tick": 1381,
+      "config": {
+        "seed": 711001,
+        "x": 0,
+        "y": 0,
+        "ox": 0,
+        "oy": 0,
+        "yaw": 0,
+        "mass": 15,
+        "od": 32,
+        "mu": 0.8,
+        "pan": 0,
+        "bias": 0,
+        "noise": 0,
+        "response": 1
+      },
+      "unloaded": true
+    },
+    {
+      "id": "clearance",
+      "expected": "clearance",
+      "kind": "before_step",
+      "value": [
+        0.1362,
+        -0.1384,
+        0.053
+      ],
+      "tick": 11151,
+      "config": {
+        "seed": 711002,
+        "x": 0,
+        "y": 0,
+        "ox": 0,
+        "oy": 0,
+        "yaw": 0,
+        "mass": 15,
+        "od": 32,
+        "mu": 0.8,
+        "pan": 0,
+        "bias": 0,
+        "noise": 0,
+        "response": 1
+      },
+      "surface": "W"
+    }
+  ],
+  "original": "3f04f6a4a36ff2c8022bdd1f976707a15fdb158a9ef8a1104a6c802cb96b986a",
+  "inject": "df7f880b74c3afc801d0e1d758b40b710aa1ee65d1de9971b126de423cd5a391",
+  "rationale": "Both original faults witnessed, both terminated by higher priority interlock before intended monitor. Invalid isolation only. Remove preload by starting slides at .014 with zero speed. Use inactive W seat at z=.03. Same timing and gates. No more attempts."
+}

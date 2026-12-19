@@ -1,0 +1,1 @@
+{"absolute_numeric":1e-9,"relative":0,"clock_seconds":1e-10,"quaternion_norm":1e-10,"steps":11160,"step_seconds":0.002,"exact":["integer","boolean","string"],"expected_failures":[165,166,169,173,174]}
